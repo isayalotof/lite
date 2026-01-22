@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    container_name: my_bot_container
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./:/app
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge
